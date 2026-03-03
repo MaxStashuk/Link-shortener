@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: tpo10
+  h2:
+    console:
+      enabled: true
+  datasource:
+    url: jdbc:h2:mem:db
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update

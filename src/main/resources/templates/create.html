@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Create Short Link</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1>Create Short Link</h1>
+        
+        <div th:if="${errors}" class="alert alert-danger">
+            <ul>
+                <li th:each="error : ${errors}" th:text="${error}"></li>
+            </ul>
+        </div>
+        
+        <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+        
+        <form th:action="@{/create}" th:object="${linkDto}" method="post">
+            <div class="mb-3">
+                <label for="name" class="form-label">Name</label>
+                <input type="text" class="form-control" id="name" th:field="*{name}" required>
+                <div class="form-text">Name must be between 5 and 20 characters</div>
+            </div>
+            
+            <div class="mb-3">
+                <label for="targetUrl" class="form-label">Target URL</label>
+                <input type="url" class="form-control" id="targetUrl" th:field="*{targetUrl}" required>
+                <div class="form-text">Must be a valid HTTPS URL</div>
+            </div>
+            
+            <div class="mb-3">
+                <label for="password" class="form-label">Password (Optional)</label>
+                <input type="password" class="form-control" id="password" th:field="*{password}">
+                <div class="form-text">Set a password to protect the link from unauthorized updates</div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Create Link</button>
+            <a href="/" class="btn btn-secondary">Back to Home</a>
+        </form>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 
